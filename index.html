@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Flood Risk & Building Exposure — Nepal</title>
+
+<link href="https://api.mapbox.com/mapbox-gl-js/v3.6.0/mapbox-gl.css" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <header id="header">
+    <div class="brand-text">
+      <h1>Flood &amp; Building Exposure Dashboard</h1>
+      <span>Nepal · flood extent and 10 m building buffer analysis</span>
+    </div>
+    <div class="header-status" id="headerStatus">
+      <div class="status-dot" id="connDot"></div>
+      <span id="connText">Connecting to map…</span>
+    </div>
+  </header>
+
+  <aside id="sidebar">
+
+    <section class="panel">
+      <h2>Summary</h2>
+      <p class="panel-hint">Buildings currently loaded from the published layer.</p>
+      <div class="summary-grid">
+        <div class="summary-cell">
+          <span class="summary-value" id="sumTotal">–</span>
+          <span class="summary-label">Total buildings</span>
+        </div>
+        <div class="summary-cell flag-red">
+          <span class="summary-value" id="sumFlood">–</span>
+          <span class="summary-label">Inside flood extent</span>
+        </div>
+        <div class="summary-cell flag-orange">
+          <span class="summary-value" id="sumBuffer">–</span>
+          <span class="summary-label">Within 10 m buffer</span>
+        </div>
+        <div class="summary-cell">
+          <span class="summary-value" id="sumSafe">–</span>
+          <span class="summary-label">Unaffected</span>
+        </div>
+      </div>
+      <button id="recalcBtn" class="btn-secondary">Recalculate</button>
+      <p class="panel-note" id="calcNote">Not yet calculated.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Legend</h2>
+      <div class="legend-item">
+        <span class="swatch swatch-flood"></span>
+        <div><strong>Flooded building</strong><small>Footprint centroid inside flood-layer84</small></div>
+      </div>
+      <div class="legend-item">
+        <span class="swatch swatch-buffer"></span>
+        <div><strong>Buffer building</strong><small>Within 10 m of flood extent, not inside it</small></div>
+      </div>
+      <div class="legend-item">
+        <span class="swatch swatch-safe"></span>
+        <div><strong>Unaffected building</strong><small>Outside flood extent and buffer</small></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Layers</h2>
+      <p class="panel-hint">Only layers stacked above the base photo layer are listed here.</p>
+      <div id="layerList" class="layer-list">
+        <div class="layer-skeleton">Reading style layers…</div>
+      </div>
+    </section>
+
+  </aside>
+
+  <main id="mapWrap">
+    <div id="map"></div>
+
+    <div id="coordBar">
+      <span id="lngLat">lng 0.0000, lat 0.0000</span>
+      <span class="divider">|</span>
+      <span id="zoomLevel">zoom 0.00</span>
+    </div>
+
+    <div id="zoomControls">
+      <button id="zoomIn" title="Zoom in">+</button>
+      <button id="zoomOut" title="Zoom out">–</button>
+      <button id="resetView" title="Reset view">⤾</button>
+    </div>
+
+    <div id="inspector" class="hidden">
+      <div class="inspector-head">
+        <span id="inspectorTitle">Feature</span>
+        <button id="inspectorClose">✕</button>
+      </div>
+      <div id="inspectorBody"></div>
+    </div>
+  </main>
+
+</div>
+
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.6.0/mapbox-gl.js"></script>
+<script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
